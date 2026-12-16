@@ -1,0 +1,139 @@
+<section class="crm-shell">
+  <header class="page-header">
+    <div class="logo" aria-hidden="true">CRM</div>
+    <div>
+      <p class="eyebrow">Klientų valdymo sistema</p>
+      <h1>Mini CRM</h1>
+      <p>Užregistruokite įmonę ir jos kontaktinius asmenis.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="companyForm" (ngSubmit)="register()" novalidate>
+    <section class="form-card">
+      <div class="section-heading">
+        <span>1</span>
+        <div>
+          <h2>Įmonės informacija</h2>
+          <p>Žvaigždute pažymėtus laukus būtina užpildyti.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field full-width">
+          <label for="companyName">Įmonės pavadinimas <b>*</b></label>
+          <input id="companyName" type="text" formControlName="companyName" maxlength="30"
+            placeholder="Pvz., Mano įmonė" [class.invalid]="isInvalid('companyName')">
+          @if (isInvalid('companyName')) {
+            <small class="error">Įveskite 2–30 simbolių įmonės pavadinimą.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="companyCode">Įmonės kodas</label>
+          <input id="companyCode" type="text" inputmode="numeric" formControlName="companyCode"
+            placeholder="Pvz., 123456789" [class.invalid]="isInvalid('companyCode')">
+          @if (isInvalid('companyCode')) {
+            <small class="error">Įmonės kodą gali sudaryti tik skaičiai.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="vatCode">PVM registracijos kodas</label>
+          <input id="vatCode" type="text" formControlName="vatCode"
+            placeholder="Pvz., LT123456789" [class.invalid]="isInvalid('vatCode')">
+          @if (isInvalid('vatCode')) {
+            <small class="error">Įveskite skaičius arba kodą formatu LT123456789.</small>
+          }
+        </div>
+
+        <div class="field full-width">
+          <label for="address">Adresas</label>
+          <input id="address" type="text" formControlName="address" placeholder="Gatvė, miestas, pašto kodas">
+        </div>
+
+        <div class="field">
+          <label for="email">El. pašto adresas <b>*</b></label>
+          <input id="email" type="email" formControlName="email" placeholder="info@imone.lt"
+            [class.invalid]="isInvalid('email')">
+          @if (isInvalid('email')) {
+            <small class="error">Įveskite galiojantį el. pašto adresą.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefonas</label>
+          <input id="phone" type="tel" formControlName="phone" placeholder="+37065312345"
+            [class.invalid]="isInvalid('phone')">
+          @if (isInvalid('phone')) {
+            <small class="error">Naudokite formatą +37065312345 (10–12 simbolių).</small>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card contacts-section">
+      <div class="contacts-header">
+        <div class="section-heading">
+          <span>2</span>
+          <div>
+            <h2>Kontaktiniai asmenys</h2>
+            <p>Pridėkite vieną arba kelis įmonės kontaktus.</p>
+          </div>
+        </div>
+        <button class="secondary-button" type="button" (click)="addContact()">+ Pridėti kontaktą</button>
+      </div>
+
+      <div formArrayName="contacts" class="contacts-list">
+        @for (contact of contacts.controls; track $index; let i = $index) {
+          <fieldset [formGroupName]="i" class="contact-card">
+            <div class="contact-title">
+              <legend>Kontaktas {{ i + 1 }}</legend>
+              <button type="button" class="remove-button" (click)="removeContact(i)"
+                [disabled]="contacts.length === 1" aria-label="Pašalinti kontaktą">×</button>
+            </div>
+
+            <div class="contact-grid">
+              <div class="field">
+                <label [for]="'firstName-' + i">Vardas <b>*</b></label>
+                <input [id]="'firstName-' + i" type="text" formControlName="firstName" placeholder="Vardas"
+                  [class.invalid]="contact.controls.firstName.invalid && contact.controls.firstName.touched">
+                @if (contact.controls.firstName.invalid && contact.controls.firstName.touched) {
+                  <small class="error">Įveskite bent 2 simbolius.</small>
+                }
+              </div>
+
+              <div class="field">
+                <label [for]="'lastName-' + i">Pavardė <b>*</b></label>
+                <input [id]="'lastName-' + i" type="text" formControlName="lastName" placeholder="Pavardė"
+                  [class.invalid]="contact.controls.lastName.invalid && contact.controls.lastName.touched">
+                @if (contact.controls.lastName.invalid && contact.controls.lastName.touched) {
+                  <small class="error">Įveskite bent 2 simbolius.</small>
+                }
+              </div>
+
+              <div class="field">
+                <label [for]="'position-' + i">Pareigos</label>
+                <input [id]="'position-' + i" type="text" formControlName="position" placeholder="Pvz., vadybininkas">
+              </div>
+
+              <div class="field">
+                <label [for]="'contactPhone-' + i">Telefono numeris</label>
+                <input [id]="'contactPhone-' + i" type="tel" formControlName="phone" placeholder="+37065312345"
+                  [class.invalid]="contact.controls.phone.invalid && contact.controls.phone.touched">
+                @if (contact.controls.phone.invalid && contact.controls.phone.touched) {
+                  <small class="error">Naudokite formatą +37065312345.</small>
+                }
+              </div>
+            </div>
+          </fieldset>
+        }
+      </div>
+    </section>
+
+    @if (submitted) {
+      <p class="success" role="status">Duomenys teisingi ir išvesti naršyklės konsolėje.</p>
+    }
+
+    <button class="submit-button" type="submit">Registruoti įmonę</button>
+  </form>
+</section>

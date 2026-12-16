@@ -1,0 +1,9 @@
+.topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid #d2e0ea; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+.topbar-inner { display: flex; width: min(100% - 32px, 1040px); min-height: 62px; margin: auto; align-items: center; justify-content: space-between; gap: 18px; }
+.topbar strong { color: #1769aa; font-size: 18px; }
+.user-area { display: flex; align-items: center; gap: 14px; }
+.user-area span { overflow: hidden; max-width: 260px; color: #607789; text-overflow: ellipsis; white-space: nowrap; }
+.user-area button { padding: 9px 14px; border: 1px solid #c8d7e2; border-radius: 9px; background: white; color: #34566d; cursor: pointer; font: inherit; font-weight: 800; }
+.user-area button:hover { background: #f0f6fa; }
+.user-area button:disabled { cursor: wait; opacity: .6; }
+@media (max-width: 520px) { .user-area span { display: none; } }

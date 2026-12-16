@@ -1,0 +1,49 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="brand">
+      <div class="logo">CRM</div>
+      <div>
+        <p>Klientų valdymo sistema</p>
+        <h1>Mini CRM</h1>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Autentifikacijos būdas">
+      <button type="button" [class.active]="mode === 'login'" (click)="setMode('login')">Prisijungti</button>
+      <button type="button" [class.active]="mode === 'register'" (click)="setMode('register')">Registruotis</button>
+    </div>
+
+    <div class="intro">
+      <h2>{{ mode === 'login' ? 'Sveiki sugrįžę' : 'Sukurti paskyrą' }}</h2>
+      <p>{{ mode === 'login' ? 'Prisijunkite, kad galėtumėte naudotis CRM sistema.' : 'Užsiregistruokite naudodami el. paštą ir slaptažodį.' }}</p>
+    </div>
+
+    <form [formGroup]="authForm" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="email">El. pašto adresas</label>
+        <input id="email" type="email" formControlName="email" placeholder="vardas@imone.lt"
+          [class.invalid]="authForm.controls.email.invalid && authForm.controls.email.touched">
+        @if (authForm.controls.email.invalid && authForm.controls.email.touched) {
+          <small>Įveskite galiojantį el. pašto adresą.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Slaptažodis</label>
+        <input id="password" type="password" formControlName="password" placeholder="Bent 6 simboliai"
+          [class.invalid]="authForm.controls.password.invalid && authForm.controls.password.touched">
+        @if (authForm.controls.password.invalid && authForm.controls.password.touched) {
+          <small>Slaptažodis privalomas ir turi būti bent 6 simbolių.</small>
+        }
+      </div>
+
+      @if (error) {
+        <p class="error-message" role="alert">{{ error }}</p>
+      }
+
+      <button class="submit-button" type="submit" [disabled]="loading">
+        {{ loading ? 'Prašome palaukti...' : (mode === 'login' ? 'Prisijungti' : 'Registruotis') }}
+      </button>
+    </form>
+  </section>
+</main>

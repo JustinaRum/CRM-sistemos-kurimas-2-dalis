@@ -1,0 +1,15 @@
+<nav class="topbar">
+  <div class="topbar-inner">
+    <strong>Mini CRM</strong>
+    <div class="user-area">
+      @if (authService.user$ | async; as user) {
+        <span>{{ user.email }}</span>
+      }
+      <button type="button" (click)="signOut()" [disabled]="signingOut">
+        {{ signingOut ? 'Atsijungiama...' : 'Atsijungti' }}
+      </button>
+    </div>
+  </div>
+</nav>
+
+<app-company-form></app-company-form>
